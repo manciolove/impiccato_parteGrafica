@@ -36,11 +36,15 @@
             buttonAnimali = new Button();
             buttonPaesi = new Button();
             buttonOggetti = new Button();
+            buttonFacile = new Button();
+            buttonMedia = new Button();
+            buttonDifficile = new Button();
+            labelTrattini = new Label();
             SuspendLayout();
             // 
             // textBoxInserisci
             // 
-            textBoxInserisci.Location = new Point(337, 270);
+            textBoxInserisci.Location = new Point(55, 270);
             textBoxInserisci.Name = "textBoxInserisci";
             textBoxInserisci.Size = new Size(123, 23);
             textBoxInserisci.TabIndex = 0;
@@ -62,7 +66,7 @@
             // buttonJolly
             // 
             buttonJolly.Font = new Font("Trebuchet MS", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            buttonJolly.Location = new Point(575, 257);
+            buttonJolly.Location = new Point(216, 261);
             buttonJolly.Name = "buttonJolly";
             buttonJolly.Size = new Size(80, 36);
             buttonJolly.TabIndex = 6;
@@ -73,18 +77,18 @@
             // buttonStart
             // 
             buttonStart.Font = new Font("Trebuchet MS", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            buttonStart.Location = new Point(557, 140);
+            buttonStart.Location = new Point(55, 146);
             buttonStart.Name = "buttonStart";
-            buttonStart.Size = new Size(131, 36);
+            buttonStart.Size = new Size(123, 36);
             buttonStart.TabIndex = 7;
-            buttonStart.Text = "Inizia";
+            buttonStart.Text = "Genera parola";
             buttonStart.UseVisualStyleBackColor = true;
             buttonStart.Click += buttonStart_Click;
             // 
             // buttonInserisci
             // 
             buttonInserisci.Font = new Font("Trebuchet MS", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            buttonInserisci.Location = new Point(337, 237);
+            buttonInserisci.Location = new Point(55, 237);
             buttonInserisci.Name = "buttonInserisci";
             buttonInserisci.Size = new Size(123, 27);
             buttonInserisci.TabIndex = 8;
@@ -95,7 +99,7 @@
             // buttonAnimali
             // 
             buttonAnimali.Font = new Font("Trebuchet MS", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            buttonAnimali.Location = new Point(110, 353);
+            buttonAnimali.Location = new Point(121, 217);
             buttonAnimali.Name = "buttonAnimali";
             buttonAnimali.Size = new Size(141, 47);
             buttonAnimali.TabIndex = 9;
@@ -106,9 +110,9 @@
             // buttonPaesi
             // 
             buttonPaesi.Font = new Font("Trebuchet MS", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            buttonPaesi.Location = new Point(542, 353);
+            buttonPaesi.Location = new Point(491, 217);
             buttonPaesi.Name = "buttonPaesi";
-            buttonPaesi.Size = new Size(128, 47);
+            buttonPaesi.Size = new Size(141, 47);
             buttonPaesi.TabIndex = 10;
             buttonPaesi.Text = "Paesi";
             buttonPaesi.UseVisualStyleBackColor = true;
@@ -117,19 +121,66 @@
             // buttonOggetti
             // 
             buttonOggetti.Font = new Font("Trebuchet MS", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            buttonOggetti.Location = new Point(324, 353);
+            buttonOggetti.Location = new Point(297, 217);
             buttonOggetti.Name = "buttonOggetti";
-            buttonOggetti.Size = new Size(136, 47);
+            buttonOggetti.Size = new Size(141, 47);
             buttonOggetti.TabIndex = 11;
             buttonOggetti.Text = "Oggetti";
             buttonOggetti.UseVisualStyleBackColor = true;
             buttonOggetti.Click += buttonOggetti_Click;
+            // 
+            // buttonFacile
+            // 
+            buttonFacile.Font = new Font("Trebuchet MS", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            buttonFacile.Location = new Point(302, 141);
+            buttonFacile.Name = "buttonFacile";
+            buttonFacile.Size = new Size(141, 47);
+            buttonFacile.TabIndex = 12;
+            buttonFacile.Text = "Facile";
+            buttonFacile.UseVisualStyleBackColor = true;
+            buttonFacile.Click += buttonFacile_Click;
+            // 
+            // buttonMedia
+            // 
+            buttonMedia.Font = new Font("Trebuchet MS", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            buttonMedia.Location = new Point(302, 217);
+            buttonMedia.Name = "buttonMedia";
+            buttonMedia.Size = new Size(141, 47);
+            buttonMedia.TabIndex = 13;
+            buttonMedia.Text = "Media";
+            buttonMedia.UseVisualStyleBackColor = true;
+            buttonMedia.Click += buttonMedia_Click;
+            // 
+            // buttonDifficile
+            // 
+            buttonDifficile.Font = new Font("Trebuchet MS", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            buttonDifficile.Location = new Point(302, 289);
+            buttonDifficile.Name = "buttonDifficile";
+            buttonDifficile.Size = new Size(141, 47);
+            buttonDifficile.TabIndex = 14;
+            buttonDifficile.Text = "Difficile";
+            buttonDifficile.UseVisualStyleBackColor = true;
+            buttonDifficile.Click += buttonDifficile_Click;
+            // 
+            // labelTrattini
+            // 
+            labelTrattini.AutoSize = true;
+            labelTrattini.Location = new Point(258, 167);
+            labelTrattini.Name = "labelTrattini";
+            labelTrattini.Size = new Size(42, 15);
+            labelTrattini.TabIndex = 15;
+            labelTrattini.Text = "trattini";
+            labelTrattini.Click += labelTrattini_Click;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(labelTrattini);
+            Controls.Add(buttonDifficile);
+            Controls.Add(buttonMedia);
+            Controls.Add(buttonFacile);
             Controls.Add(buttonOggetti);
             Controls.Add(buttonPaesi);
             Controls.Add(buttonAnimali);
@@ -156,5 +207,9 @@
         private Button buttonAnimali;
         private Button buttonPaesi;
         private Button buttonOggetti;
+        private Button buttonFacile;
+        private Button buttonMedia;
+        private Button buttonDifficile;
+        private Label labelTrattini;
     }
 }
