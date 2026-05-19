@@ -11,14 +11,7 @@
         ///  Clean up any resources being used.
         /// </summary>
         /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-        protected override void Dispose(bool disposing)
-        {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
-            base.Dispose(disposing);
-        }
+
 
         #region Windows Form Designer generated code
 
@@ -31,7 +24,7 @@
             textBoxInserisci = new TextBox();
             titolo = new Label();
             buttonJolly = new Button();
-            buttonStart = new Button();
+            buttonGenera = new Button();
             buttonInserisci = new Button();
             buttonAnimali = new Button();
             buttonPaesi = new Button();
@@ -74,16 +67,16 @@
             buttonJolly.UseVisualStyleBackColor = true;
             buttonJolly.Click += buttonJolly_Click;
             // 
-            // buttonStart
+            // buttonGenera
             // 
-            buttonStart.Font = new Font("Trebuchet MS", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            buttonStart.Location = new Point(55, 146);
-            buttonStart.Name = "buttonStart";
-            buttonStart.Size = new Size(123, 36);
-            buttonStart.TabIndex = 7;
-            buttonStart.Text = "Genera parola";
-            buttonStart.UseVisualStyleBackColor = true;
-            buttonStart.Click += buttonStart_Click;
+            buttonGenera.Font = new Font("Trebuchet MS", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            buttonGenera.Location = new Point(55, 146);
+            buttonGenera.Name = "buttonGenera";
+            buttonGenera.Size = new Size(123, 36);
+            buttonGenera.TabIndex = 7;
+            buttonGenera.Text = "Genera parola";
+            buttonGenera.UseVisualStyleBackColor = true;
+            buttonGenera.Click += buttonStart_Click;
             // 
             // buttonInserisci
             // 
@@ -185,7 +178,7 @@
             Controls.Add(buttonPaesi);
             Controls.Add(buttonAnimali);
             Controls.Add(buttonInserisci);
-            Controls.Add(buttonStart);
+            Controls.Add(buttonGenera);
             Controls.Add(buttonJolly);
             Controls.Add(titolo);
             Controls.Add(textBoxInserisci);
@@ -202,7 +195,7 @@
         private Label titolo;
         private Label inserisci;
         private Button buttonJolly;
-        private Button buttonStart;
+        private Button buttonGenera;
         private Button buttonInserisci;
         private Button buttonAnimali;
         private Button buttonPaesi;
