@@ -11,6 +11,7 @@ namespace impiccato_parteGrafica
         int tentativi = 0;
         string parola = "";
         string trattini = "";
+        int jolly = 0; 
         Random rnd = new Random();
 
         string[] animali = new string[100];
@@ -122,14 +123,106 @@ namespace impiccato_parteGrafica
         // button inserisci parola
         private void buttonInserisci_Click(object sender, EventArgs e)
         {
+            string letteraStringa = textBoxInserisci.Text;
+            char lettera = letteraStringa[0];
+            textBoxInserisci.Text = "";
+
+            bool trovata = false;
+            string nuovoTrattini = "";
+
             
+            for (int i = 0; i < parola.Length; i++)
+            {
+                if (parola[i] == lettera)
+                {
+                    nuovoTrattini = nuovoTrattini + lettera; 
+                    trovata = true;
+                }
+                else
+                {
+                    nuovoTrattini = nuovoTrattini + trattini[i]; 
+                }
+            }
+
+            trattini = nuovoTrattini;
+            labelTrattini.Text = trattini;
+
+           
+            if (trovata == false)
+            {
+                tentativi = tentativi - 1;
+                MessageBox.Show("lettera sbagliata, tentativi rimasti: " + tentativi);
+            }
+
+           
+            VerificaFineGioco();
         }
 
 
         // button jolly
         private void buttonJolly_Click(object sender, EventArgs e)
         {
+            if (jolly == 1)
+            {
+                MessageBox.Show("hai già usato il jolly");
+                return;
+            }
+
+            string nuovoTrattini = "";
+            bool jollyApplicato = false;
+
+            for (int i = 0; i < parola.Length; i++)
+            {
+               
+                if (trattini[i] == '-' && jollyApplicato == false)
+                {
+                    nuovoTrattini = nuovoTrattini + parola[i];
+                    jollyApplicato = true;
+                }
+                else
+                {
+                    nuovoTrattini = nuovoTrattini + trattini[i]; 
+                }
+            }
+
+            trattini = nuovoTrattini;
+            labelTrattini.Text = trattini;
+            jolly = 1; 
+            MessageBox.Show("jolly usato");
+
+            VerificaFineGioco();
+        }
+
+
+        private void VerificaFineGioco()
+        {
            
+            bool vittoria = true;
+            for (int i = 0; i < trattini.Length; i++)
+            {
+                if (trattini[i] == '-')
+                {
+                    vittoria = false; 
+                }
+            }
+
+            if (vittoria == true)
+            {
+                MessageBox.Show("hai vinto, parola: " + parola);
+                ResetGioco();
+            }
+           
+            else if (tentativi <= 0)
+            {
+                MessageBox.Show("hai perso, parola: " + parola);
+                ResetGioco();
+            }
+        }
+
+        private void ResetGioco()
+        {
+            jolly = 0;     
+            Visualizzazione(1); 
         }
 
 
